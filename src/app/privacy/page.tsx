@@ -15,7 +15,6 @@ const UPDATED = "2026-10-23";
 export default function PrivacyPage() {
   return (
     <LegalPage
-      eyebrow="Privacy"
       title="What we hold, and who can see it"
       updated={UPDATED}
       intro="Unbound is a small community site run by three people. This page says exactly what we store, where it goes, and how to get rid of it. If something here is unclear, ask us and we will fix the wording. This page covers the Unbound website and the Unbound app."

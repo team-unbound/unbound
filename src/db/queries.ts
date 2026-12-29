@@ -1,8 +1,28 @@
 import "server-only";
 import { and, desc, eq } from "drizzle-orm";
 import { isRegistrationClosed } from "@/lib/registration";
+import { eventUpdates } from "./event-updates";
 import { getDb, isDatabaseConfigured } from "./index";
 import { events, type UnboundEvent } from "./schema";
+
+/** Dev-only preview of event-updates.ts. Production reads the database alone. */
+function withPendingUpdates(rows: UnboundEvent[]): UnboundEvent[] {
+  if (process.env.NODE_ENV !== "development") return rows;
+
+  const bySlug = new Map(rows.map((row) => [row.slug, row]));
+  for (const update of eventUpdates) {
+    const row = bySlug.get(update.slug);
+    bySlug.set(update.slug, {
+      id: update.slug,
+      isPublished: true,
+      createdAt: update.startsAt,
+      updatedAt: update.startsAt,
+      ...row,
+      ...update,
+    });
+  }
+  return [...bySlug.values()].sort((a, b) => +b.startsAt - +a.startsAt);
+}
 
 export type SplitEvents = {
   upcoming: UnboundEvent[];
@@ -20,11 +40,12 @@ export async function getSplitEvents(): Promise<SplitEvents> {
   const now = new Date();
 
   // Newest first, which is Previous's order; Upcoming is reversed below.
-  const published = await getDb()
+  const rows = await getDb()
     .select()
     .from(events)
     .where(eq(events.isPublished, true))
     .orderBy(desc(events.startsAt));
+  const published = withPendingUpdates(rows);
 
   const upcoming: UnboundEvent[] = [];
   const previous: UnboundEvent[] = [];
@@ -48,11 +69,12 @@ export async function getEventBySlug(
 ): Promise<(UnboundEvent & { past: boolean }) | null> {
   if (!isDatabaseConfigured) return null;
 
-  const [event] = await getDb()
+  const rows = await getDb()
     .select()
     .from(events)
     .where(and(eq(events.slug, slug), eq(events.isPublished, true)))
     .limit(1);
+  const event = withPendingUpdates(rows).find((row) => row.slug === slug);
 
   if (!event) return null;
   return { ...event, past: event.startsAt.getTime() < Date.now() };

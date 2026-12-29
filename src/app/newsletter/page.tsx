@@ -6,7 +6,7 @@ import { Section } from "@/components/ui/section";
 export const metadata: Metadata = {
   title: "Newsletter",
   description:
-    "Build notes, upcoming events and what the Unbound community is shipping — straight to your inbox.",
+    "Build notes, upcoming events and what Unbound is shipping — straight to your inbox.",
 };
 
 const promises = [
@@ -20,12 +20,11 @@ export default function NewsletterPage() {
     <Section className="pt-40 lg:pt-48">
       <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <Reveal>
-          <span className="eyebrow">Newsletter</span>
-          <h1 className="mt-8 text-h1 font-medium text-balance">
+          <h1 className="text-h1 font-medium text-balance">
             The good parts, once a month.
           </h1>
           <p className="mt-6 max-w-md text-body-lg text-fg-muted text-pretty">
-            No growth-hacking, no filler. Just what the community is making and
+            No growth-hacking, no filler. Just what we&rsquo;re making and
             where to find us next.
           </p>
 

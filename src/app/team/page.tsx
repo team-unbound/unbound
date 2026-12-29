@@ -1,3 +1,4 @@
+import { PageHero } from "@/components/ui/page-hero";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CopyEmailButton } from "@/components/ui/copy-email-button";
@@ -15,22 +16,16 @@ export const metadata: Metadata = {
 export default function TeamPage() {
   return (
     <>
-      <Section className="pt-40 lg:pt-48">
-        <Reveal>
-          <span className="eyebrow">The team</span>
-          <h1 className="mt-8 max-w-[18ch] text-h1 font-medium text-balance">
-            Built by people doing the same thing you are.
-          </h1>
-          <p className="mt-6 max-w-xl text-body-lg text-fg-muted text-pretty">
-            We run Unbound around our own studying and building, which is
-            exactly why we know what it&rsquo;s missing.
-          </p>
-        </Reveal>
+      <PageHero title="Built by people doing the same thing you are.">
+        We run Unbound around our own studying and building, which is exactly
+        why we know what it&rsquo;s missing.
+      </PageHero>
 
-        <CardGrid count={team.length} className="mt-16">
+      <Section>
+        <CardGrid count={team.length} >
           {team.map((member, i) => (
             <Reveal key={member.name} delay={i * 0.08} className="bg-canvas">
-              <article className="flex h-full flex-col items-start p-8 lg:p-10">
+              <article className="group flex h-full flex-col items-start p-8 transition-colors duration-500 hover:bg-surface lg:p-10">
                 {/* Decorative: the name follows immediately in the heading,
                     so alt text here would just repeat it. */}
                 <Image
@@ -38,7 +33,7 @@ export default function TeamPage() {
                   alt=""
                   width={80}
                   height={80}
-                  className="h-20 w-20 rounded-full border border-line-strong bg-surface object-cover"
+                  className="h-28 w-28 rounded-full border border-line-strong bg-surface object-cover"
                 />
 
                 <h2 className="mt-6 text-h3 font-medium">{member.name}</h2>
@@ -53,7 +48,7 @@ export default function TeamPage() {
         <Reveal className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
           <CopyEmailButton
             email={siteConfig.contactEmail}
-            className="rounded-full bg-fg px-7 py-3 text-body-sm font-medium text-canvas transition-opacity hover:opacity-85"
+            className="rounded-lg bg-fg px-7 py-3 text-body-sm font-medium text-canvas transition-opacity hover:opacity-85"
           >
             Email us
           </CopyEmailButton>
@@ -81,7 +76,7 @@ export default function TeamPage() {
           </div>
           <CopyEmailButton
             email={siteConfig.contactEmail}
-            className="shrink-0 rounded-full border border-line-strong px-7 py-3 text-body-sm font-medium transition-colors hover:border-fg"
+            className="shrink-0 rounded-lg border border-line-strong px-7 py-3 text-body-sm font-medium transition-colors hover:border-fg"
           >
             Copy our email
           </CopyEmailButton>

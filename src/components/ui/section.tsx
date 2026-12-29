@@ -17,18 +17,15 @@ export function Section({
 }
 
 export function SectionHeading({
-  eyebrow,
   title,
   intro,
 }: {
-  eyebrow: string;
   title: ReactNode;
   intro?: ReactNode;
 }) {
   return (
     <div className="max-w-2xl">
-      <span className="eyebrow">{eyebrow}</span>
-      <h2 className="mt-6 text-h2 font-medium text-balance">{title}</h2>
+      <h2 className="text-h2 font-medium text-balance">{title}</h2>
       {intro ? (
         <p className="mt-5 text-body-lg text-fg-muted text-pretty">{intro}</p>
       ) : null}

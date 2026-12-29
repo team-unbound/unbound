@@ -16,7 +16,7 @@ const CLOSED_REGISTRATIONS = new Map([
  * open has shut, and the page says so by naming the cap. These never had a
  * door, so claiming they filled up would be a lie about a real event.
  */
-const INFO_ONLY = new Set<string>();
+const INFO_ONLY = new Set<string>(["terminal-x26"]);
 
 /** False for both sets, so the signup action rejects either kind. */
 export function isRegistrationOpen(slug: string) {
