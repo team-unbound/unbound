@@ -9,16 +9,22 @@ const quotes: { text: string; name: string; linkedin?: string }[] = [
   {
     text: "Unbound was a great experience. Loved the energy, the people, and being surrounded by others building cool things.",
     name: "Daniyal",
+    linkedin: "https://www.linkedin.com/in/daniyal-mughal-3ab83832a/",
+  },
+  {
+    text: "I enjoy how Unbound gave us an opportunity to gain insights of their work and network with startup founders and Waterloo student ambassadors. It was the fastest hackathon ever and my first as well.",
+    name: "Bailee",
+    linkedin: "https://www.linkedin.com/in/bailee-bai-2b2719393/",
   },
 ];
 
 export function Quotes() {
   return (
-    <section className="shell grid gap-12 py-section md:grid-cols-2 md:gap-16">
+    <section className="shell grid gap-12 py-section md:grid-cols-3 md:gap-10">
       {quotes.map((quote, i) => (
         <Reveal key={quote.name} delay={i * 0.08}>
           <figure className="flex h-full flex-col border-t border-line pt-8">
-            <blockquote className="text-h2 font-semibold text-balance">
+            <blockquote className="text-h3 font-semibold text-pretty">
               &ldquo;{quote.text}&rdquo;
             </blockquote>
             <figcaption className="mt-auto pt-6 text-body-lg text-fg-muted">
