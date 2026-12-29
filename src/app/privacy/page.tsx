@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "What Unbound collects, who can see it, and how to get it deleted.",
 };
 
-const UPDATED = "2026-10-23";
+const UPDATED = "2026-12-28";
 
 export default function PrivacyPage() {
   return (
@@ -57,9 +57,13 @@ export default function PrivacyPage() {
 
       <Clause heading="Your profile">
         <p>
-          Onboarding asks for a few things, all of which you write yourself and
-          can edit or blank out at any time from{" "}
-          <Link href="/dashboard/settings">your profile settings</Link>:
+          <strong>
+            The community directory, profile settings and pairing are currently
+            turned off on this website,
+          </strong>{" "}
+          so profiles are not shown here. We still keep the profiles people
+          made. To see, change or delete yours, email us. A website profile
+          holds:
         </p>
         <ClauseList>
           <li>Your name</li>
@@ -69,16 +73,8 @@ export default function PrivacyPage() {
           <li>Whether you are open to pairing requests</li>
         </ClauseList>
         <p>
-          <strong>Treat all of it as public.</strong> Everything in that list
-          appears on the community directory, and the first five profiles are
-          visible to anyone on the internet, signed in or not. The rest sit
-          behind a sign-in wall, which is a speed bump rather than a guarantee:
-          anyone can make an account. Do not put anything in your bio that you
-          would not put on a public web page.
-        </p>
-        <p>
-          Your email address is the exception. It is never shown on the
-          directory and is never part of the data that page loads.
+          If the directory comes back, expect what is in that list to be public
+          again. Your email address was never shown on it.
         </p>
       </Clause>
 

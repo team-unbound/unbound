@@ -14,9 +14,9 @@ export const eventUpdates = [
       "A one-day student hackathon run by CANtutor, with Unbound as a sponsor. Students of all levels teamed up, built, and met founders and investors.",
     location: "Toronto Metropolitan University, Toronto",
     imageUrl: "/events/terminal-x26.jpeg",
-    // The poster gives no hours; 10am to 6pm Eastern is a placeholder.
-    startsAt: new Date("2026-11-28T15:00:00Z"),
-    endsAt: new Date("2026-11-28T23:00:00Z"),
+    // 8:30am to 5pm Eastern, from CANtutor's event site.
+    startsAt: new Date("2026-11-28T13:30:00Z"),
+    endsAt: new Date("2026-11-28T22:00:00Z"),
   },
   {
     slug: "unbound-x-ypls-club-2026",
