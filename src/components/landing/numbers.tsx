@@ -4,10 +4,10 @@ import { useEffect, useRef } from "react";
 import { animate, useInView } from "motion/react";
 
 const numbers = [
-  { value: 500, suffix: "", label: "students at the YPLS Club summit" },
-  { value: 40, suffix: "", label: "expert-led tables" },
-  { value: 30, suffix: "+", label: "industries in the room" },
-  { value: 72, suffix: "h", label: "to fill the first 50 hackathon spots" },
+  { value: 500, suffix: "", label: "students at Unbound x YPLS Club" },
+  { value: 50, suffix: "", label: "builders signed up for the Unbound Hackathon" },
+  { value: 250, suffix: "+", label: "builders at Terminal X26" },
+  { value: 40, suffix: "+", label: "experts from tech, business and medicine" },
 ];
 
 /** Counts up once on first view. The server renders the final figure. */
