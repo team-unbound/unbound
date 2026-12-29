@@ -3,7 +3,7 @@ export const siteConfig = {
   tagline: "For students who build.",
   description:
     "Unbound is a community for students, young founders and creators who are building things.",
-  url: "https://beunbound.me",
+  url: "https://www.becomeunbound.org",
   /** Timezone event dates are displayed in. */
   timeZone: "America/Toronto",
   contactEmail: "beunbound.me@gmail.com",

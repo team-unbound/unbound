@@ -4,6 +4,7 @@ import { Hero } from "@/components/landing/hero";
 import { Moments } from "@/components/landing/moments";
 import { NextUp } from "@/components/landing/next-up";
 import { Numbers } from "@/components/landing/numbers";
+import { Quotes } from "@/components/landing/quotes";
 import { People } from "@/components/landing/people";
 import { Story } from "@/components/landing/story";
 import { Reveal } from "@/components/ui/reveal";
@@ -37,6 +38,8 @@ export default async function HomePage() {
           <RecentEvents events={panels} />
         </section>
       ) : null}
+
+      <Quotes />
 
       <NextUp />
 

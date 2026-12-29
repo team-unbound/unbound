@@ -21,7 +21,7 @@ import { pairingRequests, profiles } from "@/db/schema";
  *
  * Register in the Clerk dashboard (Webhooks -> Add endpoint) as:
  *   <your deployed origin>/api/webhooks/clerk
- * e.g. https://beunbound.me/api/webhooks/clerk in production, or an ngrok/
+ * e.g. https://www.becomeunbound.org/api/webhooks/clerk in production, or an ngrok/
  * Clerk-CLI tunnel URL while testing locally. Subscribe to BOTH `user.updated`
  * and `user.deleted`. Paste the resulting signing secret into
  * CLERK_WEBHOOK_SIGNING_SECRET.

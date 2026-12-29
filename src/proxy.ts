@@ -22,6 +22,8 @@ const isPublicRoute = createRouteMatcher([
   "/sign-in(.*)",
   "/sign-up(.*)",
   "/api/health",
+  "/sitemap.xml",
+  "/robots.txt",
   // Verified by Svix signature inside the handler, not a Clerk session —
   // this is a server-to-server call from Clerk, never a signed-in browser.
   "/api/webhooks(.*)",
