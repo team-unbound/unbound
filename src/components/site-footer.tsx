@@ -1,105 +1,112 @@
 import Link from "next/link";
 import { Logo } from "./logo";
-import { navLinks, siteConfig } from "@/lib/site";
+import { siteConfig } from "@/lib/site";
 import { InstagramIcon, LinkedInIcon, MailIcon, YouTubeIcon } from "./icons";
 import { CopyEmailButton } from "./ui/copy-email-button";
+import { Scribble } from "./ui/scribble";
 
 const socials = [
   { href: siteConfig.socials.youtube, label: "YouTube", Icon: YouTubeIcon },
   { href: siteConfig.socials.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
-  {
-    href: siteConfig.socials.instagram,
-    label: "Instagram",
-    Icon: InstagramIcon,
-  },
+  { href: siteConfig.socials.instagram, label: "Instagram", Icon: InstagramIcon },
 ];
 
-const legalLinks = [
-  { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
+const columns = [
+  {
+    title: "Explore",
+    links: [
+      { href: "/about", label: "Our story" },
+      { href: "/team", label: "Team" },
+      { href: "/newsletter", label: "Newsletter" },
+    ],
+  },
+  {
+    title: "Events",
+    links: [
+      { href: "/events/terminal-x26", label: "Terminal X26" },
+      { href: "/events/unbound-x-ypls-club-2026", label: "Unbound x YPLS Club" },
+      { href: "/events/unbound-hackathon-2026", label: "Unbound Hackathon" },
+      { href: "/events", label: "All events" },
+    ],
+  },
+  {
+    title: "Get involved",
+    links: [
+      { href: "/waitlist", label: "Join the waitlist" },
+      { href: "/privacy", label: "Privacy" },
+      { href: "/terms", label: "Terms" },
+    ],
+  },
 ];
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-line">
+    <footer className="mt-auto bg-[#f7f5f0] text-fg [--color-canvas:#f7f5f0] [--color-fg-muted:#4a4a4a] [--color-fg:#0a0a0a] [--color-line-strong:#c9c6bd] [--color-line:#dedbd3]">
       <div className="shell py-16">
-        <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
-          <div className="max-w-sm">
+        <div className="grid gap-12 lg:grid-cols-[1.3fr_2fr]">
+          <div>
             <Logo />
-            <p className="mt-5 text-body-sm text-fg-muted text-pretty">
-              {siteConfig.description}
+            <p className="mt-6 max-w-[14ch] text-h2 font-semibold text-balance">
+              For students who <Scribble>build.</Scribble>
             </p>
-            <CopyEmailButton
-              email={siteConfig.contactEmail}
-              className="mt-6 inline-flex items-center gap-2 text-body-sm text-fg-muted underline-offset-4 transition-colors hover:text-fg hover:underline"
-            >
-              <MailIcon className="h-4 w-4" />
-              {siteConfig.contactEmail}
-            </CopyEmailButton>
           </div>
 
-          <div className="flex flex-col gap-10 sm:flex-row sm:gap-20">
-            <nav aria-label="Footer">
-              <h2 className="text-label uppercase tracking-[0.18em] text-fg-subtle">
-                Explore
-              </h2>
-              <ul className="mt-2 flex flex-col sm:mt-4 sm:gap-2.5">
-                {navLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="block py-2 text-body-sm text-fg-muted transition-colors hover:text-fg sm:py-0"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div>
-              <h2 className="text-label uppercase tracking-[0.18em] text-fg-subtle">
-                Follow
-              </h2>
-              <ul className="mt-4 flex items-center gap-3">
-                {socials.map(({ href, label, Icon }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                      aria-label={label}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-fg-muted transition-colors hover:border-fg hover:text-fg"
-                    >
-                      <Icon className="h-[18px] w-[18px]" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+            {columns.map((column) => (
+              <nav key={column.title} aria-label={column.title}>
+                <h2 className="text-body-sm font-semibold">{column.title}</h2>
+                <ul className="mt-3">
+                  {column.links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="inline-block py-2 text-body-sm text-fg-muted transition-[color,translate] duration-300 hover:translate-x-1 hover:text-fg"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-line pt-6 text-body-sm text-fg-subtle sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-wrap items-center gap-4">
+          {socials.map(({ href, label, Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={label}
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong transition-colors hover:bg-fg hover:text-canvas"
+            >
+              <Icon className="h-[18px] w-[18px]" />
+            </a>
+          ))}
+          <CopyEmailButton
+            email={siteConfig.contactEmail}
+            className="inline-flex items-center gap-2 py-2 text-body-sm underline-offset-4 hover:underline"
+          >
+            <MailIcon className="h-4 w-4" />
+            {siteConfig.contactEmail}
+          </CopyEmailButton>
+        </div>
+
+        <div className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6 text-body-sm text-fg-muted">
           <p>
-            &copy; {new Date().getFullYear()} {siteConfig.name}. All rights
-            reserved.
+            &copy; {new Date().getFullYear()} {siteConfig.name}
           </p>
-          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            {legalLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="block py-2 transition-colors hover:text-fg sm:py-0"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-            <li aria-hidden="true" className="hidden sm:block">
-              Built by builders.
-            </li>
-          </ul>
+          <a href="#main" className="group inline-flex items-center gap-3">
+            Back to top
+            <span
+              aria-hidden="true"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong transition-transform duration-300 group-hover:-translate-y-1"
+            >
+              &uarr;
+            </span>
+          </a>
         </div>
       </div>
     </footer>

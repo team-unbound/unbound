@@ -97,7 +97,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
             <dl className="mt-10 max-w-xl border-b border-line">
               <Detail label="When">
                 {formatEventDate(event.startsAt)}, {formatEventTime(event.startsAt)}
-                {event.endsAt ? ` — ${formatEventTime(event.endsAt)}` : ""}
+                {event.endsAt ? ` to ${formatEventTime(event.endsAt)}` : ""}
               </Detail>
               {event.location ? (
                 <Detail label="Where">{event.location}</Detail>
@@ -123,7 +123,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
             ) : infoOnly ? (
               <div className="rounded-2xl border border-dashed border-line p-8 text-center lg:p-10">
                 <p className="text-body-sm text-fg-muted text-pretty">
-                  This one runs without a signup — the details above are
+                  This one runs without a signup. The details above are
                   everything you need.{" "}
                   <Link
                     href="/newsletter"

@@ -16,9 +16,8 @@ export const metadata: Metadata = {
 export default function TeamPage() {
   return (
     <>
-      <PageHero title="Built by people doing the same thing you are.">
-        We run Unbound around our own studying and building, which is exactly
-        why we know what it&rsquo;s missing.
+      <PageHero title="The team">
+        We run Unbound alongside our own studying and building.
       </PageHero>
 
       <Section>

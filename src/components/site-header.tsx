@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 import { Logo } from "./logo";
 import { navLinks } from "@/lib/site";
 
@@ -10,6 +11,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -48,32 +50,46 @@ export function SiteHeader() {
           the links. The collapsed bar keeps the translucent treatment. */}
       <header
         // Sits below the waitlist bar, which sets --topbar-h when it's shown.
-        className={`fixed inset-x-0 top-(--topbar-h) z-50 border-b transition-colors duration-300 ${
-          open || scrolled
-            ? "border-line bg-canvas"
-            : "border-transparent"
-        }`}
+        className="fixed inset-x-0 top-(--topbar-h) z-50 px-3 pt-3"
       >
-        <div className="shell">
-        <div className="flex h-16 items-center justify-between">
+        {/* Clear over the hero, then a floating white pill. Swapping the colour
+            variables turns everything inside it dark-on-light. */}
+        <div
+          className={`mx-auto max-w-5xl border px-3 transition-[background-color,border-color,box-shadow] duration-300 ${
+            open ? "rounded-3xl" : "rounded-full"
+          } ${
+            open || scrolled
+              ? "border-black/10 bg-[#f7f5f0] text-fg shadow-[0_14px_40px_-16px_rgb(0_0_0/0.7)] [--color-canvas:#f7f5f0] [--color-fg-muted:#4a4a4a] [--color-fg:#0a0a0a] [--color-line-strong:#c9c6bd] [--color-line:#dedbd3]"
+              : "border-transparent"
+          }`}
+        >
+        <div className="flex h-14 items-center justify-between pl-2">
           <Logo />
 
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+          <nav
+            className="hidden items-center gap-1 md:flex"
+            aria-label="Main"
+            onPointerLeave={() => setHovered(null)}
+          >
             {navLinks.filter((l) => l.href !== "/waitlist").map((link) => {
               const active = pathname === link.href;
+              const lit = hovered ? hovered === link.href : active;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  // py-2 gives the row a 38px hit area on a tablet, where this
-                  // nav is shown but the pointer is still a thumb. The bar is a
-                  // fixed-height flex row, so nothing moves visually.
-                  className={`py-2 text-body-sm transition-colors ${
-                    active ? "text-fg" : "text-fg-muted hover:text-fg"
-                  }`}
+                  onPointerEnter={() => setHovered(link.href)}
+                  className="relative rounded-full px-4 py-2 text-body-sm text-fg"
                 >
-                  {link.label}
+                  {lit ? (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 rounded-full bg-fg/10"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  ) : null}
+                  <span className="relative">{link.label}</span>
                 </Link>
               );
             })}
@@ -82,7 +98,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-3">
             <Link
               href="/waitlist"
-              className="btn btn-solid hidden !min-h-10 !px-5 !py-2 md:inline-flex"
+              className="btn btn-solid hidden !min-h-10 !rounded-full !px-5 !py-2 md:inline-flex"
             >
               Join the waitlist
             </Link>
@@ -93,7 +109,7 @@ export function SiteHeader() {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="flex h-11 w-11 items-center justify-center rounded-lg border border-line-strong md:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong md:hidden"
             >
               <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden="true">
                 <path
@@ -111,7 +127,7 @@ export function SiteHeader() {
         {open && (
           <nav
             id="mobile-nav"
-            className="shell pb-6 md:hidden"
+            className="px-2 pb-4 md:hidden"
             aria-label="Mobile"
           >
             <ul className="flex flex-col gap-1 border-t border-line pt-4">

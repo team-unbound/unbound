@@ -5,7 +5,7 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <Link
       href="/"
-      aria-label="Unbound — home"
+      aria-label="Unbound home"
       className={`group inline-flex items-center gap-2.5 ${className}`}
     >
       <svg

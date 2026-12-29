@@ -183,6 +183,19 @@
     animation: page-enter 0.9s var(--ease-out-expo) backwards;
   }
 
+  .hero-zoom {
+    animation: hero-zoom 14s var(--ease-out-expo) both;
+  }
+  .word {
+    display: inline-block;
+    animation: word 1s var(--ease-out-expo) backwards;
+  }
+
+  .scribble {
+    stroke-dasharray: 1;
+    animation: scribble 1s 0.8s var(--ease-out-expo) backwards;
+  }
+
   .page-enter {
     animation: page-enter 0.7s var(--ease-out-expo) backwards;
   }
@@ -192,5 +205,25 @@
   from {
     opacity: 0;
     transform: translateY(0.75rem);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes word {
+  from {
+    opacity: 0;
+    translate: 0 0.45em;
+    filter: blur(10px);
+  }
+}
+
+@keyframes scribble {
+  from {
+    stroke-dashoffset: 1;
   }
 }

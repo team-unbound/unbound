@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "Unbound",
-  tagline: "Your Vision. Our Digital Reality.",
+  tagline: "For students who build.",
   description:
-    "Unbound is a community for ambitious builders — students, young founders, and creators shipping the things they can't stop thinking about.",
+    "Unbound is a community for students, young founders and creators who are building things.",
   url: "https://beunbound.me",
   /** Timezone event dates are displayed in. */
   timeZone: "America/Toronto",

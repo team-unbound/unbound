@@ -1,108 +1,63 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { HeroActions, SUBHEAD } from "./hero-copy";
+import { useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { Scribble } from "@/components/ui/scribble";
 
-/** A field of drifting points that link up around the pointer. */
-function Field() {
-  const ref = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = ref.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
-
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let width = 0;
-    let height = 0;
-    let frame = 0;
-    let dots: { x: number; y: number; vx: number; vy: number }[] = [];
-    const pointer = { x: -999, y: -999 };
-
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      for (const d of dots) {
-        if (!still) {
-          d.x = (d.x + d.vx + width) % width;
-          d.y = (d.y + d.vy + height) % height;
-        }
-      }
-      for (let i = 0; i < dots.length; i++) {
-        const a = dots[i];
-        const near = Math.max(0, 1 - Math.hypot(a.x - pointer.x, a.y - pointer.y) / 260);
-        for (let j = i + 1; j < dots.length; j++) {
-          const b = dots[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 130) {
-            ctx.strokeStyle = `rgba(255,255,255,${(1 - d / 130) * (0.14 + near * 0.7)})`;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-        ctx.fillStyle = `rgba(255,255,255,${0.35 + near * 0.65})`;
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, 1.6 + near * 2.4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    };
-
-    const loop = () => {
-      draw();
-      frame = requestAnimationFrame(loop);
-    };
-
-    const resize = () => {
-      const box = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = box.width;
-      height = box.height;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      dots = Array.from({ length: Math.min(170, Math.round((width * height) / 8000)) }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-      }));
-      draw();
-    };
-
-    const move = (e: PointerEvent) => {
-      const box = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - box.left;
-      pointer.y = e.clientY - box.top;
-    };
-
-    const observer = new ResizeObserver(resize);
-    observer.observe(canvas);
-    window.addEventListener("pointermove", move);
-    if (!still) frame = requestAnimationFrame(loop);
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener("pointermove", move);
-    };
-  }, []);
-
-  return <canvas ref={ref} aria-hidden="true" className="absolute inset-0 h-full w-full" />;
-}
-
+/** Full-screen photo of the packed panel, headline bottom left. */
 export function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const still = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  // The photo trails the page and the words leave first.
+  const photoY = useTransform(scrollYProgress, [0, 1], ["0%", still ? "0%" : "24%"]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, still ? 0 : -80]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.75], [1, still ? 1 : 0]);
+
   return (
-    <section className="relative flex min-h-[calc(100svh-var(--topbar-h))] items-center overflow-hidden pt-20">
-      <Field />
-      <div className="shell relative flex flex-col items-center text-center [text-shadow:0_0_24px_#050505,0_0_8px_#050505]">
-        <h1 className="rise max-w-[14ch] text-[clamp(3rem,8vw,6rem)] leading-[0.98] tracking-[-0.04em] text-balance">
-          Find your people. Build something real.
+    <section ref={ref} className="relative flex min-h-[calc(100svh-var(--topbar-h))] items-end overflow-hidden">
+      <motion.div className="absolute inset-0" style={{ y: photoY }}>
+        <Image
+          src="/photos/panel-room.jpg"
+          alt="A packed room listening to the panel at the Unbound Hackathon"
+          fill
+          priority
+          sizes="100vw"
+          className="hero-zoom object-cover object-[35%_center] grayscale sm:object-center"
+        />
+      </motion.div>
+      <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/45 to-canvas/10" />
+
+      <motion.div className="shell relative pb-14 pt-32 sm:pb-20" style={{ y: textY, opacity: textOpacity }}>
+        <h1 className="max-w-[14ch] text-[clamp(2.75rem,7.5vw,6rem)] leading-[0.98] tracking-[-0.04em] text-balance">
+          {["Find", "your", "people.", "Build", "something"].map((word, i) => (
+            <span key={word}>
+              <span className="word" style={{ animationDelay: `${i * 0.08}s` }}>
+                {word}
+              </span>{" "}
+            </span>
+          ))}
+          <span className="word" style={{ animationDelay: "0.4s" }}>
+            <Scribble>real.</Scribble>
+          </span>
         </h1>
-        <p className="rise mt-8 max-w-[52ch] text-body-lg text-fg-muted text-pretty [animation-delay:0.15s]">
-          {SUBHEAD}
-        </p>
-        <HeroActions className="rise mt-10 justify-center [animation-delay:0.3s] [text-shadow:none]" />
-      </div>
+        <div className="rise mt-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between [animation-delay:0.5s]">
+          <p className="max-w-[50ch] text-body-lg text-fg text-pretty">
+            Unbound is where students, young founders, and creators find the
+            people who take their ideas as seriously as they do.
+          </p>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link href="/waitlist" className="btn btn-solid">
+              Join the waitlist
+            </Link>
+            <Link href="/events" className="btn btn-ghost">
+              See our events
+            </Link>
+          </div>
+        </div>
+      </motion.div>
     </section>
   );
 }

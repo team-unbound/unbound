@@ -6,13 +6,13 @@ import { Section } from "@/components/ui/section";
 export const metadata: Metadata = {
   title: "Newsletter",
   description:
-    "Build notes, upcoming events and what Unbound is shipping — straight to your inbox.",
+    "Build notes, upcoming events and what Unbound is working on.",
 };
 
 const promises = [
   "What members are building, in their own words",
-  "Event invites before they go out anywhere else",
-  "Short, useful build notes — never a wall of text",
+  "Early event invites",
+  "Short build notes",
 ];
 
 export default function NewsletterPage() {
@@ -21,11 +21,10 @@ export default function NewsletterPage() {
       <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <Reveal>
           <h1 className="text-h1 font-medium text-balance">
-            The good parts, once a month.
+            Our monthly newsletter
           </h1>
           <p className="mt-6 max-w-md text-body-lg text-fg-muted text-pretty">
-            No growth-hacking, no filler. Just what we&rsquo;re making and
-            where to find us next.
+            What we&rsquo;re making and where to find us next.
           </p>
 
           <ul className="mt-10 flex flex-col gap-3">

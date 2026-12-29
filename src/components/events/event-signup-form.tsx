@@ -89,7 +89,7 @@ export function EventSignupForm({
           <span className="text-fg">{state.email}</span> before the day.
         </p>
         <p className="mt-5 text-body-sm text-fg-subtle text-pretty">
-          Something come up? Reply to that email and tell us — a seat you
+          Something come up? Reply to that email and tell us. A seat you
           can&rsquo;t use is more useful to someone else.
         </p>
       </div>

@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { EventStack } from "@/components/events/event-stack";
-import { Break } from "@/components/landing/break";
+import { RecentEvents } from "@/components/landing/recent-events";
 import { Hero } from "@/components/landing/hero";
+import { Moments } from "@/components/landing/moments";
+import { NextUp } from "@/components/landing/next-up";
 import { Numbers } from "@/components/landing/numbers";
 import { People } from "@/components/landing/people";
-import { What } from "@/components/landing/what";
-import { Statement } from "@/components/landing/statement";
+import { Story } from "@/components/landing/story";
 import { Reveal } from "@/components/ui/reveal";
-import { WaitlistCta } from "@/components/waitlist/waitlist-cta";
 import { getSplitEvents } from "@/db/queries";
 import { toPanelEvent } from "@/lib/panel-event";
 
@@ -24,25 +23,24 @@ export default async function HomePage() {
     <>
       <Hero />
       <Numbers />
-      <Statement />
-      <What />
+      <Story />
+      <Moments />
 
       {panels.length > 0 ? (
-        <section className="shell pb-section">
+        <section className="shell py-section">
           <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <h2 className="text-h2">Events</h2>
             <Link href="/events" className="btn btn-ghost">
               All events
             </Link>
           </Reveal>
-          <EventStack events={panels} />
+          <RecentEvents events={panels} />
         </section>
       ) : null}
 
-      <People />
-      <Break />
+      <NextUp />
 
-      <WaitlistCta />
+      <People />
     </>
   );
 }

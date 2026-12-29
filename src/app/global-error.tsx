@@ -67,7 +67,7 @@ export default function GlobalError({
               margin: "1rem 0 0",
             }}
           >
-            The error has been reported and we&rsquo;re on it. Try again — and
+            The error has been reported and we&rsquo;re on it. Try again, and
             if it keeps happening, email{" "}
             <a
               href="mailto:beunbound.me@gmail.com"

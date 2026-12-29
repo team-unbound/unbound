@@ -13,7 +13,7 @@ import { CopyEmailButton } from "@/components/ui/copy-email-button";
 export const metadata: Metadata = {
   title: "Events",
   description:
-    "Workshops, build nights and demo sessions from Unbound.",
+    "Hackathons and summits Unbound has run or backed.",
 };
 
 // Events change on their own schedule; don't serve a stale list forever.
@@ -44,9 +44,8 @@ export default async function EventsPage() {
 
   return (
     <>
-      <PageHero title="Small rooms. People who actually build.">
-        Workshops, build nights and demo sessions. Come with something
-        half-finished — that&rsquo;s the point.
+      <PageHero title="Events">
+        Hackathons and summits we&rsquo;ve run or backed.
       </PageHero>
 
       <Section>

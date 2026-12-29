@@ -40,7 +40,7 @@ export function Numbers() {
     <section className="border-y border-line bg-fg text-canvas">
       <dl className="shell grid grid-cols-2 gap-x-6 gap-y-10 py-16 lg:grid-cols-4">
         {numbers.map((n) => (
-          <div key={n.label} className="flex flex-col-reverse justify-end">
+          <div key={n.label} className="flex flex-col-reverse items-center justify-end text-center">
             <dt className="mt-3 max-w-[20ch] text-body-sm">{n.label}</dt>
             <dd className="text-h1 font-semibold">
               <Count value={n.value} suffix={n.suffix} />
