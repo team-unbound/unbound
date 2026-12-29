@@ -186,6 +186,17 @@
   .hero-zoom {
     animation: hero-zoom 14s var(--ease-out-expo) both;
   }
+  .paper {
+    --color-canvas: #f7f5f0;
+    --color-fg: #0a0a0a;
+    --color-fg-muted: #4a4a4a;
+    --color-fg-subtle: #6b6b6b;
+    --color-line: #dedbd3;
+    --color-line-strong: #c9c6bd;
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+  }
+
   .word {
     display: inline-block;
     animation: word 1s var(--ease-out-expo) backwards;

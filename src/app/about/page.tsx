@@ -1,3 +1,4 @@
+import { Scribble } from "@/components/ui/scribble";
 import { PageHero } from "@/components/ui/page-hero";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -43,7 +44,10 @@ const socials = [
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="About Unbound" />
+      <PageHero
+        photo="/photos/tables.jpg"
+        title={<>About <Scribble>Unbound</Scribble></>}
+      />
 
       <Section className="border-t border-line">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">

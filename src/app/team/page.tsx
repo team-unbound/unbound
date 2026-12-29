@@ -1,9 +1,9 @@
+import { Scribble } from "@/components/ui/scribble";
 import { PageHero } from "@/components/ui/page-hero";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CopyEmailButton } from "@/components/ui/copy-email-button";
 import { Reveal } from "@/components/ui/reveal";
-import { CardGrid } from "@/components/ui/card-grid";
 import { Section } from "@/components/ui/section";
 import { team } from "@/lib/team";
 import { siteConfig } from "@/lib/site";
@@ -16,38 +16,47 @@ export const metadata: Metadata = {
 export default function TeamPage() {
   return (
     <>
-      <PageHero title="The team">
+      <PageHero photo="/photos/countdown.jpg" title={<>The <Scribble>team</Scribble></>}>
         We run Unbound alongside our own studying and building.
       </PageHero>
 
       <Section>
-        <CardGrid count={team.length} >
+        <ul className="grid grid-cols-3 gap-2 sm:gap-8">
           {team.map((member, i) => (
-            <Reveal key={member.name} delay={i * 0.08} className="bg-canvas">
-              <article className="group flex h-full flex-col items-start p-8 transition-colors duration-500 hover:bg-surface lg:p-10">
-                {/* Decorative: the name follows immediately in the heading,
-                    so alt text here would just repeat it. */}
-                <Image
-                  src={member.avatar}
-                  alt=""
-                  width={80}
-                  height={80}
-                  className="h-28 w-28 rounded-full border border-line-strong bg-surface object-cover"
-                />
-
-                <h2 className="mt-6 text-h3 font-medium">{member.name}</h2>
-                <p className="mt-1 text-body-sm text-fg-muted">{member.role}</p>
-              </article>
-            </Reveal>
+            <li key={member.name}>
+              <Reveal delay={i * 0.1}>
+                <figure
+                  className={`paper group rounded-xl p-1.5 pb-3 sm:rounded-2xl sm:p-3 sm:pb-5 transition-transform duration-500 ease-out-expo hover:-translate-y-2 hover:rotate-0 ${
+                    ["sm:-rotate-2", "sm:rotate-2", "sm:-rotate-1"][i % 3]
+                  }`}
+                >
+                  <div className="overflow-hidden rounded-lg sm:rounded-xl">
+                    {/* Decorative: the name follows immediately in the caption. */}
+                    <Image
+                      src={member.avatar}
+                      alt=""
+                      width={600}
+                      height={600}
+                      sizes="(min-width: 640px) 22rem, 33vw"
+                      className="aspect-square w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
+                    />
+                  </div>
+                  <figcaption className="px-1 pt-2 sm:px-2 sm:pt-4">
+                    <h2 className="text-body-sm font-semibold sm:text-h3">{member.name}</h2>
+                    <p className="text-label text-fg-muted sm:text-body-sm">{member.role}</p>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            </li>
           ))}
-        </CardGrid>
+        </ul>
 
         {/* One inbox for all three of us, so one button under the row rather
             than the same address repeated on every card. */}
         <Reveal className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
           <CopyEmailButton
             email={siteConfig.contactEmail}
-            className="rounded-lg bg-fg px-7 py-3 text-body-sm font-medium text-canvas transition-opacity hover:opacity-85"
+            className="btn btn-solid"
           >
             Email us
           </CopyEmailButton>
@@ -75,7 +84,7 @@ export default function TeamPage() {
           </div>
           <CopyEmailButton
             email={siteConfig.contactEmail}
-            className="shrink-0 rounded-lg border border-line-strong px-7 py-3 text-body-sm font-medium transition-colors hover:border-fg"
+            className="btn btn-ghost shrink-0"
           >
             Copy our email
           </CopyEmailButton>

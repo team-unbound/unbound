@@ -1,3 +1,4 @@
+import { Scribble } from "@/components/ui/scribble";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EventPanel } from "@/components/events/event-panel";
@@ -44,7 +45,7 @@ export default async function EventsPage() {
 
   return (
     <>
-      <PageHero title="Events">
+      <PageHero photo="/photos/audience.jpg" title={<><Scribble>Events</Scribble></>}>
         Hackathons and summits we&rsquo;ve run or backed.
       </PageHero>
 
