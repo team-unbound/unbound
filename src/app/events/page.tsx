@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EventCard } from "@/components/events/event-card";
-import { CardGrid } from "@/components/ui/card-grid";
+import { EventPanel } from "@/components/events/event-panel";
+import { PageHero } from "@/components/ui/page-hero";
+import { toPanelEvent } from "@/lib/panel-event";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { getSplitEvents } from "@/db/queries";
@@ -12,27 +13,21 @@ import { CopyEmailButton } from "@/components/ui/copy-email-button";
 export const metadata: Metadata = {
   title: "Events",
   description:
-    "Workshops, build nights and demo sessions from the Unbound community.",
+    "Workshops, build nights and demo sessions from Unbound.",
 };
 
 // Events change on their own schedule; don't serve a stale list forever.
 export const revalidate = 300;
 
-function EventGrid({
-  events,
-  past,
-}: {
-  events: UnboundEvent[];
-  past?: boolean;
-}) {
+function EventList({ events, past }: { events: UnboundEvent[]; past?: boolean }) {
   return (
-    <CardGrid count={events.length} className="mt-10">
-      {events.map((event, i) => (
-        <Reveal key={event.id} delay={i * 0.06} className="bg-canvas">
-          <EventCard event={event} past={past} />
+    <div className="mt-10 flex flex-col gap-8">
+      {events.map((event) => (
+        <Reveal key={event.id}>
+          <EventPanel event={toPanelEvent(event, past)} />
         </Reveal>
       ))}
-    </CardGrid>
+    </div>
   );
 }
 
@@ -49,18 +44,10 @@ export default async function EventsPage() {
 
   return (
     <>
-      <Section className="pt-40 pb-0 lg:pt-48 lg:pb-0">
-        <Reveal>
-          <span className="eyebrow">Events</span>
-          <h1 className="mt-8 max-w-[18ch] text-h1 font-medium text-balance">
-            Small rooms. People who actually build.
-          </h1>
-          <p className="mt-6 max-w-xl text-body-lg text-fg-muted text-pretty">
-            Workshops, build nights and demo sessions. Come with something
-            half-finished — that&rsquo;s the point.
-          </p>
-        </Reveal>
-      </Section>
+      <PageHero title="Small rooms. People who actually build.">
+        Workshops, build nights and demo sessions. Come with something
+        half-finished — that&rsquo;s the point.
+      </PageHero>
 
       <Section>
         <Reveal className="flex items-baseline justify-between gap-4">
@@ -71,7 +58,7 @@ export default async function EventsPage() {
         </Reveal>
 
         {upcoming.length > 0 ? (
-          <EventGrid events={upcoming} />
+          <EventList events={upcoming} />
         ) : (
           <EmptyState>
             Nothing on the calendar right now.{" "}
@@ -86,7 +73,7 @@ export default async function EventsPage() {
         )}
       </Section>
 
-      <Section className="border-t border-line">
+      <Section className="!pt-0">
         <Reveal className="flex items-baseline justify-between gap-4">
           <h2 className="text-h2 font-medium text-fg-muted">Previous</h2>
           <span className="font-mono text-body-sm text-fg-subtle">
@@ -95,7 +82,7 @@ export default async function EventsPage() {
         </Reveal>
 
         {previous.length > 0 ? (
-          <EventGrid events={previous} past />
+          <EventList events={previous} past />
         ) : (
           <EmptyState>
             No past events yet, we&rsquo;re just getting started.{" "}

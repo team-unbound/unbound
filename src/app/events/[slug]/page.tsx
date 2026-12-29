@@ -55,7 +55,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
             href="/events"
             className="inline-flex items-center gap-2 py-2 text-body-sm text-fg-muted transition-colors hover:text-fg"
           >
-            <span aria-hidden="true">&larr;</span> All events
+            All events
           </Link>
         </Reveal>
 

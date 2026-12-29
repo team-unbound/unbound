@@ -5,15 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Logo } from "./logo";
 import { navLinks } from "@/lib/site";
-import { UserButton, useAuth } from "@clerk/nextjs";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  // Core 3 removed <SignedIn>/<SignedOut>; the client-side hook is the
-  // equivalent inside a client component (<Show> is an async server component).
-  const { isLoaded, isSignedIn } = useAuth();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -52,19 +48,18 @@ export function SiteHeader() {
           the links. The collapsed bar keeps the translucent treatment. */}
       <header
         // Sits below the waitlist bar, which sets --topbar-h when it's shown.
-        className={`fixed inset-x-0 top-(--topbar-h) z-50 transition-colors duration-300 ${
-          open
-            ? "border-b border-line bg-canvas"
-            : scrolled
-              ? "border-b border-line bg-canvas/85 backdrop-blur-md"
-              : "border-b border-transparent"
+        className={`fixed inset-x-0 top-(--topbar-h) z-50 border-b transition-colors duration-300 ${
+          open || scrolled
+            ? "border-line bg-canvas"
+            : "border-transparent"
         }`}
       >
-        <div className="shell flex h-16 items-center justify-between">
+        <div className="shell">
+        <div className="flex h-16 items-center justify-between">
           <Logo />
 
           <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
-            {navLinks.map((link) => {
+            {navLinks.filter((l) => l.href !== "/waitlist").map((link) => {
               const active = pathname === link.href;
               return (
                 <Link
@@ -85,29 +80,12 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-3">
-            {isLoaded ? (
-              isSignedIn ? (
-                <>
-                  <Link
-                    href="/dashboard"
-                    className="hidden rounded-full border border-line-strong px-5 py-2 text-body-sm font-medium transition-colors hover:border-fg md:inline-flex"
-                  >
-                    Dashboard
-                  </Link>
-                  <UserButton />
-                </>
-              ) : (
-                <Link
-                  href="/sign-in"
-                  className="hidden rounded-full border border-line-strong px-5 py-2 text-body-sm font-medium transition-colors hover:border-fg md:inline-flex"
-                >
-                  Sign in
-                </Link>
-              )
-            ) : (
-              // Reserve the space so the header doesn't jump once Clerk loads.
-              <div aria-hidden="true" className="hidden h-9 w-24 md:block" />
-            )}
+            <Link
+              href="/waitlist"
+              className="btn btn-solid hidden !min-h-10 !px-5 !py-2 md:inline-flex"
+            >
+              Join the waitlist
+            </Link>
 
             <button
               type="button"
@@ -115,7 +93,7 @@ export function SiteHeader() {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-line-strong md:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-lg border border-line-strong md:hidden"
             >
               <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden="true">
                 <path
@@ -137,12 +115,7 @@ export function SiteHeader() {
             aria-label="Mobile"
           >
             <ul className="flex flex-col gap-1 border-t border-line pt-4">
-              {[
-                ...navLinks,
-                isSignedIn
-                  ? { href: "/dashboard", label: "Dashboard" }
-                  : { href: "/sign-in", label: "Sign in" },
-              ].map((link) => (
+              {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -156,6 +129,7 @@ export function SiteHeader() {
             </ul>
           </nav>
         )}
+        </div>
       </header>
     </>
   );

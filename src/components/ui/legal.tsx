@@ -7,13 +7,11 @@ import { Section } from "./section";
  * heading rhythm than the rest of the site.
  */
 export function LegalPage({
-  eyebrow,
   title,
   updated,
   intro,
   children,
 }: {
-  eyebrow: string;
   title: string;
   /** ISO date, rendered and used as the <time> value. */
   updated: string;
@@ -25,8 +23,7 @@ export function LegalPage({
       {/* The shell is 76rem; a legal document wants a ~42rem measure, so the
           column is centred in it rather than left against the gutter. */}
       <div className="mx-auto max-w-2xl">
-        <span className="eyebrow">{eyebrow}</span>
-        <h1 className="mt-8 text-h1 font-medium text-balance">{title}</h1>
+        <h1 className="text-h1 font-medium text-balance">{title}</h1>
         <p className="mt-6 text-body-lg text-fg-muted text-pretty">{intro}</p>
         <p className="mt-6 text-body-sm text-fg-subtle">
           Last updated{" "}

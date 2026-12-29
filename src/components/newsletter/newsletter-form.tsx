@@ -44,7 +44,7 @@ export function NewsletterForm() {
         <p className="mt-3 text-body-sm text-fg-muted text-pretty">
           We&rsquo;ll send the next issue to{" "}
           <span className="text-fg">{state.email}</span>. Build notes, events,
-          and what the community is shipping. Nothing else.
+          and what we&rsquo;re shipping. Nothing else.
         </p>
       </div>
     );

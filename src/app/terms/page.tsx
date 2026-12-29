@@ -14,7 +14,6 @@ const UPDATED = "2026-09-03";
 export default function TermsPage() {
   return (
     <LegalPage
-      eyebrow="Terms"
       title="The rules, in plain language"
       updated={UPDATED}
       intro="Short version: be a decent person, do not misuse other members' contact details, and understand that this is a side project run by three students rather than a product with a support team behind it."

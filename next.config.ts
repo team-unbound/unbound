@@ -25,6 +25,14 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Community is off for now. Temporary redirects, so it can come back.
+  async redirects() {
+    return ["/community", "/dashboard/:path*", "/onboarding"].map((source) => ({
+      source,
+      destination: "/",
+      permanent: false,
+    }));
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
