@@ -5,7 +5,7 @@ import { animate, useInView } from "motion/react";
 
 const numbers = [
   { value: 500, suffix: "", label: "students at Unbound x YPLS Club" },
-  { value: 50, suffix: "", label: "builders signed up for the Unbound Hackathon" },
+  { value: 50, suffix: "+", label: "builders signed up for the Unbound Hackathon" },
   { value: 300, suffix: "+", label: "builders at Terminal X26" },
   { value: 40, suffix: "+", label: "experts from tech, business and medicine" },
 ];
