@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Logo } from "./logo";
 import { navLinks } from "@/lib/site";
 
@@ -12,6 +12,14 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
+  // Stays true until the closing animation ends, so the bar doesn't turn
+  // clear while the links are still on screen.
+  const [expanded, setExpanded] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const menuTransition = {
+    duration: reduceMotion ? 0 : 0.5,
+    ease: [0.16, 1, 0.3, 1] as const,
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -37,13 +45,19 @@ export function SiteHeader() {
           Opaque rather than a tint: at 95% the sliced line was still legible
           enough to read as a rendering fault. Sits below the header's z-50 so
           the menu itself stays crisp, and doubles as tap-outside-to-close. */}
-      {open ? (
-        <div
-          aria-hidden="true"
-          onClick={() => setOpen(false)}
-          className="fixed inset-0 z-40 bg-canvas md:hidden"
-        />
-      ) : null}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            aria-hidden="true"
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-40 bg-canvas md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={menuTransition}
+          />
+        )}
+      </AnimatePresence>
 
       {/* The open menu needs a solid bar background rather than the scrolled
           bar's translucent one, or the hero headline reads straight through
@@ -56,9 +70,9 @@ export function SiteHeader() {
             variables turns everything inside it dark-on-light. */}
         <div
           className={`mx-auto max-w-5xl border px-3 transition-[background-color,border-color,box-shadow] duration-300 ${
-            open ? "rounded-3xl" : "rounded-full"
+            expanded ? "rounded-3xl" : "rounded-full"
           } ${
-            open || scrolled
+            expanded || scrolled
               ? "border-black/10 bg-[#f7f5f0] text-fg shadow-[0_14px_40px_-16px_rgb(0_0_0/0.7)] [--color-canvas:#f7f5f0] [--color-fg-muted:#4a4a4a] [--color-fg:#0a0a0a] [--color-line-strong:#c9c6bd] [--color-line:#dedbd3]"
               : "border-transparent"
           }`}
@@ -105,7 +119,10 @@ export function SiteHeader() {
 
             <button
               type="button"
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => {
+                setOpen((v) => !v);
+                setExpanded(true);
+              }}
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -124,27 +141,37 @@ export function SiteHeader() {
           </div>
         </div>
 
-        {open && (
-          <nav
-            id="mobile-nav"
-            className="px-2 pb-4 md:hidden"
-            aria-label="Mobile"
-          >
-            <ul className="flex flex-col gap-1 border-t border-line pt-4">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    onClick={() => setOpen(false)}
-                    className="block py-3 text-h3 text-fg-muted transition-colors hover:text-fg"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
+        <AnimatePresence onExitComplete={() => setExpanded(false)}>
+          {open && (
+            <motion.div
+              className="overflow-hidden md:hidden"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={menuTransition}
+            >
+            <nav
+              id="mobile-nav"
+              className="px-2 pb-4"
+              aria-label="Mobile"
+            >
+              <ul className="flex flex-col gap-1 border-t border-line pt-4">
+                {navLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      className="block py-3 text-h3 text-fg-muted transition-colors hover:text-fg"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
         </div>
       </header>
     </>
